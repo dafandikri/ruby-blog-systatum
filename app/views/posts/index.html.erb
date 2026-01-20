@@ -1,0 +1,32 @@
+<h1>Posts</h1>
+
+<%= link_to "New Post", new_post_path, class: "btn" %>
+
+<% if @posts.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Created</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @posts.each do |post| %>
+        <tr>
+          <td><%= link_to post.title, post %></td>
+          <td><%= post.user&.name || "No Author" %></td>
+          <td><%= post.created_at.strftime("%B %d, %Y") %></td>
+          <td>
+            <%= link_to "View", post %>
+            <%= link_to "Edit", edit_post_path(post) %>
+            <%= button_to "Delete", post, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No posts yet. Create your first post!</p>
+<% end %>
